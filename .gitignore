@@ -1,0 +1,9 @@
+# Java & Gradle build outputs
+.gradle/
+build/
+*.class
+*.jar
+
+# Node.js & Environment secrets
+node_modules/
+.env
