@@ -1,0 +1,30 @@
+{
+
+  "name": "backend-node",
+  "version": "1.0.0",
+  "type": "module",
+  
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/P44-code/-taskflow-ai.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/P44-code/-taskflow-ai/issues"
+  },
+  "homepage": "https://github.com/P44-code/-taskflow-ai#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6"
+  }
+}

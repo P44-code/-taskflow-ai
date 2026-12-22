@@ -3,6 +3,7 @@
 build/
 *.class
 *.jar
+bin/
 
 # Node.js & Environment secrets
 node_modules/
