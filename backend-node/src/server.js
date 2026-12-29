@@ -29,6 +29,7 @@ app.use('/api/tasks', taskRoutes);
 
 
 connectDB().then(async () => {
+  console.log('Running seedDatabase...');
   await seedDatabase();
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
