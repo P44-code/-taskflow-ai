@@ -1,6 +1,8 @@
 import express from 'express';
 import Employee from '../models/Employee.js';
 import Task from '../models/Task.js';
+import crypto from 'crypto';
+
 import { protect } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
@@ -25,9 +27,19 @@ router.post('/suggest', protect, async (req, res) => {
       }))
     };
 
+    // Generate W3C Trace Context header: 00-<traceId>-<parentSpanId>-01
+    const traceId = crypto.randomBytes(16).toString('hex');
+    const parentSpanId = crypto.randomBytes(8).toString('hex');
+    const traceparent = `00-${traceId}-${parentSpanId}-01`;
+
+    console.log(`[Node Trace] Propagating traceparent=${traceparent}`);
+
     const javaRes = await fetch(`${process.env.JAVA_SERVICE_URL}/api/suggest`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'traceparent': traceparent
+      },
       body: JSON.stringify(payload)
     });
 
@@ -36,11 +48,13 @@ router.post('/suggest', protect, async (req, res) => {
     }
 
     const suggestion = await javaRes.json();
-    res.json(suggestion);
+    res.setHeader('X-Trace-Id', traceId);
+    res.json({ ...suggestion, traceId });
   } catch (err) {
     res.status(502).json({ error: `Failed to reach Java AI service: ${err.message}` });
   }
 });
+
 
 // 2. Assign a task & increment employee's activeTasks
 router.post('/', protect, async (req, res) => {
