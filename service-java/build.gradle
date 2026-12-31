@@ -11,6 +11,13 @@ dependencies {
     implementation 'io.javalin:javalin:6.3.0'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
     implementation 'org.slf4j:slf4j-simple:2.0.13'
+
+    // Manual OpenTelemetry Java SDK (No -javaagent)
+    implementation platform('io.opentelemetry:opentelemetry-bom:1.45.0')
+    implementation 'io.opentelemetry:opentelemetry-api'
+    implementation 'io.opentelemetry:opentelemetry-sdk'
+    implementation 'io.opentelemetry:opentelemetry-exporter-otlp'
+    implementation 'io.opentelemetry.semconv:opentelemetry-semconv:1.28.0-alpha'
 }
 
 application {
