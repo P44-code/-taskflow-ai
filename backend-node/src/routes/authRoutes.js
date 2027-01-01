@@ -2,6 +2,8 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import { protect } from '../middleware/authMiddleware.js';
+
 
 const router = express.Router();
 
@@ -61,5 +63,17 @@ router.post('/login', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+
+
+
+
+router.post('/logout', protect, (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Logged out successfully. Please discard your token on the client.'
+  });
+});
+
 
 export default router;
